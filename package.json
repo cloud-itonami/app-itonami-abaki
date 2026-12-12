@@ -1,0 +1,34 @@
+{
+  "name": "app-itonami-abaki-osdk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "Palantir Foundry OSDK governance layer for network-awai/app-itonami-abaki under ADR-2608130100 & ADR-0093.",
+  "scripts": {
+    "hygiene": "node scripts/check-hygiene.mts",
+    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json",
+    "osdk:build-sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
+    "osdk:generate-sdk": "node osdk/generate-sdk.mts --write && pnpm run osdk:build-sdk",
+    "osdk:verify-sdk": "pnpm run osdk:build-sdk && node osdk/generate-sdk.mts --verify",
+    "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
+    "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/runtime.test.mts",
+    "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
+    "test:market-watch": "python3 -m unittest discover -s tests -v",
+    "check:ci": "pnpm run hygiene && pnpm run osdk:compile && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:cli validate && pnpm run osdk:test && pnpm run test:market-watch",
+    "check": "pnpm run check:ci && pnpm --dir app run test"
+  },
+  "dependencies": {
+    "@osdk/api": "2.95.0",
+    "@osdk/client": "2.95.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.95.0",
+    "@osdk/generator-converters.ontologyir": "2.95.0",
+    "@osdk/maker": "0.94.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}
