@@ -1,0 +1,2878 @@
+{
+  "actionTypes": {
+    "evaluate-abaki-gate": {
+      "apiName": "evaluate-abaki-gate",
+      "description": "Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
+      "displayName": "EvaluateAbakiGate",
+      "operations": [
+        {
+          "objectTypeApiName": "AbakiGatePolicy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorGlyph": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorGlyph",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "adrId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdrId",
+          "required": true,
+          "typeClasses": []
+        },
+        "appIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AppIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
+        "credentialCardsAdr": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialCardsAdr",
+          "required": true,
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DryRunVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateName",
+          "required": true,
+          "typeClasses": []
+        },
+        "greenCrossAdr": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GreenCrossAdr",
+          "required": true,
+          "typeClasses": []
+        },
+        "mapNotTarget": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MapNotTarget",
+          "required": true,
+          "typeClasses": []
+        },
+        "memberSignedOutwardPublication": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MemberSignedOutwardPublication",
+          "required": true,
+          "typeClasses": []
+        },
+        "noServerKey": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "NoServerKey",
+          "required": true,
+          "typeClasses": []
+        },
+        "policyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicEvidenceOnly": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PublicEvidenceOnly",
+          "required": true,
+          "typeClasses": []
+        },
+        "routeAroundNotPunishment": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RouteAroundNotPunishment",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "evaluated",
+                    "value": "evaluated"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-abaki-gate",
+      "status": "ACTIVE"
+    },
+    "record-observation-run": {
+      "apiName": "record-observation-run",
+      "description": "Record a deterministic Abaki observation and verification run linked to a MarketCase.",
+      "displayName": "RecordObservationRun",
+      "operations": [
+        {
+          "objectTypeApiName": "ObservationRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "asOfDate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AsOfDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "caseCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CaseCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "caseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CaseId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DryRunVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "executionPlane": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionPlane",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "local-node24",
+                    "value": "local-node24"
+                  },
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "github-ci",
+                    "value": "github-ci"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "findingsFileSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FindingsFileSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "hygieneClean": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HygieneClean",
+          "required": true,
+          "typeClasses": []
+        },
+        "mjsFileCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MjsFileCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "regionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RegionCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sdkSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SdkSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "sdkTreeSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SdkTreeSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "shellScriptCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShellScriptCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "evaluated",
+                    "value": "evaluated"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-observation-run",
+      "status": "ACTIVE"
+    },
+    "register-route-around-option": {
+      "apiName": "register-route-around-option",
+      "description": "Register a structural route-around option linked to a ChokepointFinding while enforcing route-around-not-punishment.",
+      "displayName": "RegisterRouteAroundOption",
+      "operations": [
+        {
+          "objectTypeApiName": "RouteAroundOption",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "contractId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DryRunVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "findingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FindingId",
+          "required": true,
+          "typeClasses": []
+        },
+        "optionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OptionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "optionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OptionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "punishmentProhibited": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PunishmentProhibited",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "revisionSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionSha",
+          "required": true,
+          "typeClasses": []
+        },
+        "role": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Role",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "biology-route-around",
+                    "value": "biology-route-around"
+                  },
+                  {
+                    "displayName": "logistics-route-around",
+                    "value": "logistics-route-around"
+                  },
+                  {
+                    "displayName": "compute-route-around",
+                    "value": "compute-route-around"
+                  },
+                  {
+                    "displayName": "structural-route-around",
+                    "value": "structural-route-around"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "evaluated",
+                    "value": "evaluated"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "structuralRouteAroundOnly": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "StructuralRouteAroundOnly",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-route-around-option",
+      "status": "ACTIVE"
+    },
+    "verify-evidence-receipt": {
+      "apiName": "verify-evidence-receipt",
+      "description": "Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.",
+      "displayName": "VerifyEvidenceReceipt",
+      "operations": [
+        {
+          "objectTypeApiName": "EvidenceReceipt",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "allFilesVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllFilesVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "asOfDate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AsOfDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DryRunVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "receiptFileSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptFileSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptId",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptSchema": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptSchema",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptState",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "generated-local-artifacts",
+                    "value": "generated-local-artifacts"
+                  },
+                  {
+                    "displayName": "verified-local-artifacts",
+                    "value": "verified-local-artifacts"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "remotePublicationVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RemotePublicationVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "evaluated",
+                    "value": "evaluated"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "trackedFileCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TrackedFileCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-evidence-receipt",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "AbakiGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "status": {
+          "apiName": "status",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.status",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "AbakiGovernedArtifact",
+      "description": "Common interface for network-awai/app-itonami-abaki objects governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), and Abaki's 5 manifest gates.",
+      "displayName": "Abaki Governed Artifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "status": {
+          "apiName": "status",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.status",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.AbakiGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.AbakiGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AbakiGatePolicy": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "governedMarketCases",
+          "cardinality": "MANY",
+          "displayName": "Market Case",
+          "linkTypeRid": "ri.AbakiGatePolicy.policy-market-cases.MarketCase",
+          "objectTypeApiName": "MarketCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AbakiGatePolicy",
+        "datasources": [],
+        "description": "Manifest gate policy enforcing Abaki's 5 canonical gates, Green-Cross ADR-2608130100 fail-closed egress, and Credential Cards ADR-0093 boundary.",
+        "displayName": "Abaki Gate Policy",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "policyId",
+        "properties": {
+          "actorGlyph": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorGlyph",
+            "rid": "ri.AbakiGatePolicy.actorGlyph",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.AbakiGatePolicy.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "adrId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdrId",
+            "rid": "ri.AbakiGatePolicy.adrId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "appIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AppIdentifier",
+            "rid": "ri.AbakiGatePolicy.appIdentifier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialCardsAdr": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialCardsAdr",
+            "rid": "ri.AbakiGatePolicy.credentialCardsAdr",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.AbakiGatePolicy.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AbakiGatePolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AbakiGatePolicy.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateName",
+            "rid": "ri.AbakiGatePolicy.gateName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "greenCrossAdr": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GreenCrossAdr",
+            "rid": "ri.AbakiGatePolicy.greenCrossAdr",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mapNotTarget": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "MapNotTarget",
+            "rid": "ri.AbakiGatePolicy.mapNotTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberSignedOutwardPublication": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "MemberSignedOutwardPublication",
+            "rid": "ri.AbakiGatePolicy.memberSignedOutwardPublication",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "noServerKey": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "NoServerKey",
+            "rid": "ri.AbakiGatePolicy.noServerKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyId",
+            "rid": "ri.AbakiGatePolicy.policyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicEvidenceOnly": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PublicEvidenceOnly",
+            "rid": "ri.AbakiGatePolicy.publicEvidenceOnly",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeAroundNotPunishment": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RouteAroundNotPunishment",
+            "rid": "ri.AbakiGatePolicy.routeAroundNotPunishment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.AbakiGatePolicy.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AbakiGatePolicy.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.AbakiGatePolicy.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AbakiGatePolicy",
+        "status": "ACTIVE",
+        "titleProperty": "gateName"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ChokepointFinding": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "marketCase",
+          "cardinality": "ONE",
+          "displayName": "Market Case",
+          "foreignKeyPropertyApiName": "caseId",
+          "linkTypeRid": "ri.MarketCase.case-chokepoint-findings.ChokepointFinding",
+          "objectTypeApiName": "MarketCase",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "routeAroundOptions",
+          "cardinality": "MANY",
+          "displayName": "Route-Around Option",
+          "linkTypeRid": "ri.ChokepointFinding.finding-route-around-options.RouteAroundOption",
+          "objectTypeApiName": "RouteAroundOption",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ChokepointFinding",
+        "datasources": [],
+        "description": "Verified chokepoint finding materialized in reports/findings.json and linked to its parent MarketCase with SHA-256 input parity.",
+        "displayName": "Chokepoint Finding",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "findingId",
+        "properties": {
+          "asOfDate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AsOfDate",
+            "rid": "ri.ChokepointFinding.asOfDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaseId",
+            "rid": "ri.ChokepointFinding.caseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classification": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Classification",
+            "rid": "ri.ChokepointFinding.classification",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.ChokepointFinding.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ChokepointFinding.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ChokepointFinding.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FindingId",
+            "rid": "ri.ChokepointFinding.findingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingsSchema": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FindingsSchema",
+            "rid": "ri.ChokepointFinding.findingsSchema",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "freshness": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Freshness",
+            "rid": "ri.ChokepointFinding.freshness",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "industryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndustryCode",
+            "rid": "ri.ChokepointFinding.industryCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inputSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputSha256",
+            "rid": "ri.ChokepointFinding.inputSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "marketName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MarketName",
+            "rid": "ri.ChokepointFinding.marketName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionCode",
+            "rid": "ri.ChokepointFinding.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewDue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewDue",
+            "rid": "ri.ChokepointFinding.reviewDue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sharesAvailable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SharesAvailable",
+            "rid": "ri.ChokepointFinding.sharesAvailable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ChokepointFinding.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ChokepointFinding.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.ChokepointFinding.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ChokepointFinding",
+        "status": "ACTIVE",
+        "titleProperty": "marketName"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CoverageRegion": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "marketCases",
+          "cardinality": "MANY",
+          "displayName": "Market Case",
+          "linkTypeRid": "ri.CoverageRegion.region-market-cases.MarketCase",
+          "objectTypeApiName": "MarketCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CoverageRegion",
+        "datasources": [],
+        "description": "Canonical ISO/research region scope from evidence/coverage-catalog.json (IANA tzdb iso3166.tab + UN ISIC Rev.4).",
+        "displayName": "Coverage Region",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "regionCode",
+        "properties": {
+          "caseCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CaseCount",
+            "rid": "ri.CoverageRegion.caseCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogSchema": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogSchema",
+            "rid": "ri.CoverageRegion.catalogSchema",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.CoverageRegion.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CoverageRegion.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CoverageRegion.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "industryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "IndustryCount",
+            "rid": "ri.CoverageRegion.industryCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionCode",
+            "rid": "ri.CoverageRegion.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionName",
+            "rid": "ri.CoverageRegion.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionsProvenanceSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionsProvenanceSha256",
+            "rid": "ri.CoverageRegion.regionsProvenanceSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.CoverageRegion.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unresearchedNeverMeansCompetitive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "UnresearchedNeverMeansCompetitive",
+            "rid": "ri.CoverageRegion.unresearchedNeverMeansCompetitive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CoverageRegion.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.CoverageRegion.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CoverageRegion",
+        "status": "ACTIVE",
+        "titleProperty": "regionName"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EvidenceReceipt": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "observationRun",
+          "cardinality": "ONE",
+          "displayName": "Observation Run",
+          "foreignKeyPropertyApiName": "runId",
+          "linkTypeRid": "ri.ObservationRun.run-evidence-receipts.EvidenceReceipt",
+          "objectTypeApiName": "ObservationRun",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "EvidenceReceipt",
+        "datasources": [],
+        "description": "SHA-256 artifact integrity receipt verified against reports/receipt.json and on-disk report artifacts.",
+        "displayName": "Evidence Receipt",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "receiptId",
+        "properties": {
+          "allFilesVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllFilesVerified",
+            "rid": "ri.EvidenceReceipt.allFilesVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "asOfDate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AsOfDate",
+            "rid": "ri.EvidenceReceipt.asOfDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.EvidenceReceipt.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.EvidenceReceipt.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.EvidenceReceipt.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptFileSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptFileSha256",
+            "rid": "ri.EvidenceReceipt.receiptFileSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptId",
+            "rid": "ri.EvidenceReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptSchema": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptSchema",
+            "rid": "ri.EvidenceReceipt.receiptSchema",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptState",
+            "rid": "ri.EvidenceReceipt.receiptState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remotePublicationVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RemotePublicationVerified",
+            "rid": "ri.EvidenceReceipt.remotePublicationVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.EvidenceReceipt.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.EvidenceReceipt.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackedFileCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TrackedFileCount",
+            "rid": "ri.EvidenceReceipt.trackedFileCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.EvidenceReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.EvidenceReceipt.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.EvidenceReceipt",
+        "status": "ACTIVE",
+        "titleProperty": "receiptState"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MarketCase": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "coverageRegion",
+          "cardinality": "ONE",
+          "displayName": "Coverage Region",
+          "foreignKeyPropertyApiName": "regionCode",
+          "linkTypeRid": "ri.CoverageRegion.region-market-cases.MarketCase",
+          "objectTypeApiName": "CoverageRegion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "chokepointFindings",
+          "cardinality": "MANY",
+          "displayName": "Chokepoint Finding",
+          "linkTypeRid": "ri.MarketCase.case-chokepoint-findings.ChokepointFinding",
+          "objectTypeApiName": "ChokepointFinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gatePolicy",
+          "cardinality": "ONE",
+          "displayName": "Abaki Gate Policy",
+          "foreignKeyPropertyApiName": "policyId",
+          "linkTypeRid": "ri.AbakiGatePolicy.policy-market-cases.MarketCase",
+          "objectTypeApiName": "AbakiGatePolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "observationRuns",
+          "cardinality": "MANY",
+          "displayName": "Observation Run",
+          "linkTypeRid": "ri.MarketCase.case-observation-runs.ObservationRun",
+          "objectTypeApiName": "ObservationRun",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MarketCase",
+        "datasources": [],
+        "description": "Evidence-linked monopoly or oligopoly market case from evidence/cases/*.json scoped by region, industry, and period.",
+        "displayName": "Market Case",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "caseId",
+        "properties": {
+          "authority": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Authority",
+            "rid": "ri.MarketCase.authority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaseId",
+            "rid": "ri.MarketCase.caseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseLegalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaseLegalId",
+            "rid": "ri.MarketCase.caseLegalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ClaimCount",
+            "rid": "ri.MarketCase.claimCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classification": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Classification",
+            "rid": "ri.MarketCase.classification",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionDate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionDate",
+            "rid": "ri.MarketCase.decisionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.MarketCase.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MarketCase.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EntityCount",
+            "rid": "ri.MarketCase.entityCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MarketCase.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "finality": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Finality",
+            "rid": "ri.MarketCase.finality",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "geographicScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GeographicScope",
+            "rid": "ri.MarketCase.geographicScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "industryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndustryCode",
+            "rid": "ri.MarketCase.industryCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inputSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputSha256",
+            "rid": "ri.MarketCase.inputSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "marketName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MarketName",
+            "rid": "ri.MarketCase.marketName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "period": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Period",
+            "rid": "ri.MarketCase.period",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyId",
+            "rid": "ri.MarketCase.policyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionCode",
+            "rid": "ri.MarketCase.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewAfterDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReviewAfterDays",
+            "rid": "ri.MarketCase.reviewAfterDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedOn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewedOn",
+            "rid": "ri.MarketCase.reviewedOn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sharesComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SharesComplete",
+            "rid": "ri.MarketCase.sharesComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SourceCount",
+            "rid": "ri.MarketCase.sourceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.MarketCase.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MarketCase.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.MarketCase.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.MarketCase",
+        "status": "ACTIVE",
+        "titleProperty": "marketName"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ObservationRun": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "evidenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "Evidence Receipt",
+          "linkTypeRid": "ri.ObservationRun.run-evidence-receipts.EvidenceReceipt",
+          "objectTypeApiName": "EvidenceReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "marketCase",
+          "cardinality": "ONE",
+          "displayName": "Market Case",
+          "foreignKeyPropertyApiName": "caseId",
+          "linkTypeRid": "ri.MarketCase.case-observation-runs.ObservationRun",
+          "objectTypeApiName": "MarketCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ObservationRun",
+        "datasources": [],
+        "description": "Deterministic Abaki observation and verification run across local Node 24, Awai VM Linux, or GitHub CI.",
+        "displayName": "Observation Run",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "runId",
+        "properties": {
+          "asOfDate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AsOfDate",
+            "rid": "ri.ObservationRun.asOfDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CaseCount",
+            "rid": "ri.ObservationRun.caseCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaseId",
+            "rid": "ri.ObservationRun.caseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.ObservationRun.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ObservationRun.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ObservationRun.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.ObservationRun.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingsFileSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FindingsFileSha256",
+            "rid": "ri.ObservationRun.findingsFileSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hygieneClean": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HygieneClean",
+            "rid": "ri.ObservationRun.hygieneClean",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mjsFileCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MjsFileCount",
+            "rid": "ri.ObservationRun.mjsFileCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RegionCount",
+            "rid": "ri.ObservationRun.regionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.ObservationRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sdkSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SdkSha256",
+            "rid": "ri.ObservationRun.sdkSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sdkTreeSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SdkTreeSha256",
+            "rid": "ri.ObservationRun.sdkTreeSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shellScriptCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShellScriptCount",
+            "rid": "ri.ObservationRun.shellScriptCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ObservationRun.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ObservationRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.ObservationRun.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ObservationRun",
+        "status": "ACTIVE",
+        "titleProperty": "executionPlane"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RouteAroundOption": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AbakiGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "chokepointFinding",
+          "cardinality": "ONE",
+          "displayName": "Chokepoint Finding",
+          "foreignKeyPropertyApiName": "findingId",
+          "linkTypeRid": "ri.ChokepointFinding.finding-route-around-options.RouteAroundOption",
+          "objectTypeApiName": "ChokepointFinding",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RouteAroundOption",
+        "datasources": [],
+        "description": "Separately gated structural route-around option derived from manifest.edn repository contracts (suki, wadachi, ameno); never punitive.",
+        "displayName": "Route-Around Option",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "optionId",
+        "properties": {
+          "contractId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractId",
+            "rid": "ri.RouteAroundOption.contractId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRunVerified",
+            "rid": "ri.RouteAroundOption.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RouteAroundOption.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RouteAroundOption.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FindingId",
+            "rid": "ri.RouteAroundOption.findingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "optionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OptionId",
+            "rid": "ri.RouteAroundOption.optionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "optionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OptionName",
+            "rid": "ri.RouteAroundOption.optionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "punishmentProhibited": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PunishmentProhibited",
+            "rid": "ri.RouteAroundOption.punishmentProhibited",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryUrl",
+            "rid": "ri.RouteAroundOption.repositoryUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionSha",
+            "rid": "ri.RouteAroundOption.revisionSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "role": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Role",
+            "rid": "ri.RouteAroundOption.role",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.RouteAroundOption.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "structuralRouteAroundOnly": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "StructuralRouteAroundOnly",
+            "rid": "ri.RouteAroundOption.structuralRouteAroundOnly",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RouteAroundOption.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.RouteAroundOption.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RouteAroundOption",
+        "status": "ACTIVE",
+        "titleProperty": "optionName"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "app-itonami-abaki",
+    "description": "Palantir Foundry OSDK ontology for network-awai/app-itonami-abaki: evidence-linked monopoly and oligopoly observation cases, coverage regions, chokepoint findings, structural route-around options, manifest gate policies, evidence receipts, and observation runs under ADR-2608130100 & ADR-0093.",
+    "displayName": "Itonami Abaki Ontology",
+    "rid": "ri.ontology.itonami.ontology.app-itonami-abaki"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "status": {
+      "apiName": "status",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance status.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.status",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
