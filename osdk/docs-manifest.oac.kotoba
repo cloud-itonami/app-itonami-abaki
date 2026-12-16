@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-abaki
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.abakimarketwatch.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-abaki")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2748)
+    (:md/sha256 "0b2090a139c813f2a53db6faa161423b0c2f7233e52ce6cbebebe42031d4c116"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 2045)
+    (:md/sha256 "17b8c987a48aebb130c5d65b00c22b4c79f7830e952c2589b1e7425ac4cd720e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/live-operation.md")
+    (:md/role :doc)
+    (:md/bytes 3918)
+    (:md/sha256 "f926b0f2a022390cff1b1fa825bcb222d865fe1c76442d65f897dda50c48f5df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/methodology.md")
+    (:md/role :doc)
+    (:md/bytes 3346)
+    (:md/sha256 "241b75171bdcdcba19460b750644977953c0a586f3c47b0e2cadfc5ceb82f022"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/abaki/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4314)
+    (:md/sha256 "8e5a03599f83f50c49f4e02206625f3542f34608808bb69c32accdce144fd267"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "reports/README.md")
+    (:md/role :readme)
+    (:md/bytes 1034)
+    (:md/sha256 "411338f4cbaf0773e69dd1fd7d5e85641ea9b87f0dc2b953ea8fdbf16ca142ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "reports/au-supermarket-retailing.md")
+    (:md/role :doc)
+    (:md/bytes 2777)
+    (:md/sha256 "42be9722fac78895f82f088d4db5cf8a1d69afc7008a3a7c0e721e56d9d53cc9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "reports/eea-google-publisher-ad-servers.md")
+    (:md/role :doc)
+    (:md/bytes 2556)
+    (:md/sha256 "033da4927fa8656333f58b7bd64a6d6f598bbeb36f8589818d4fd8aeb3e0d79b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "reports/us-google-general-search.md")
+    (:md/role :doc)
+    (:md/bytes 2553)
+    (:md/sha256 "d1343ce57df3fd0302d4c2f567a51dff6cc1071ac30dcbbc25d436f54cd9119b"))
+
+)

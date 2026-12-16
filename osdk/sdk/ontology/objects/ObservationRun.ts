@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EvidenceReceipt } from './EvidenceReceipt.js';
-import type { MarketCase } from './MarketCase.js';
+import type { ChokepointFinding } from './ChokepointFinding.js';
+import type { CoverageRegion } from './CoverageRegion.js';
+import type { AbakiGatePolicy } from './AbakiGatePolicy.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +20,25 @@ import type {
 export namespace ObservationRun {
   export type PropertyKeys =
     | 'asOfDate'
-    | 'caseCount'
-    | 'caseId'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
-    | 'findingsFileSha256'
-    | 'hygieneClean'
-    | 'mjsFileCount'
-    | 'regionCount'
-    | 'runId'
-    | 'sdkSha256'
-    | 'sdkTreeSha256'
-    | 'shellScriptCount'
+    | 'findingsCount'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runLabel'
+    | 'startedAt'
     | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly evidenceReceipts: EvidenceReceipt.ObjectSet;
-    readonly marketCase: $SingleLinkAccessor<MarketCase>;
+    readonly coveringRuns: CoverageRegion.ObjectSet;
+    readonly gatedRun: $SingleLinkAccessor<AbakiGatePolicy>;
+    readonly producingRuns: ChokepointFinding.ObjectSet;
   }
 
   export interface Props {
@@ -48,25 +47,19 @@ export namespace ObservationRun {
      *
      *   display name: 'AsOfDate'
      */
-    readonly asOfDate: $PropType['string'] | undefined;
+    readonly asOfDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CreatedAt'
      */
-    readonly caseId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,63 +69,51 @@ export namespace ObservationRun {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'FindingsCount'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly findingsCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingsFileSha256'
+     *   display name: 'GovernanceStatus'
      */
-    readonly findingsFileSha256: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HygieneClean'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hygieneClean: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MjsFileCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly mjsFileCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCount'
+     *   display name: 'RunLabel'
      */
-    readonly regionCount: $PropType['integer'] | undefined;
+    readonly runLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'StartedAt'
      */
-    readonly runId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SdkSha256'
-     */
-    readonly sdkSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SdkTreeSha256'
-     */
-    readonly sdkTreeSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShellScriptCount'
-     */
-    readonly shellScriptCount: $PropType['integer'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -142,15 +123,15 @@ export namespace ObservationRun {
     /**
      *   property status: active
      *
-     *   display name: 'ValidationDigest'
+     *   display name: 'UpdatedAt'
      */
-    readonly validationDigest: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'ValidationDigest'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -172,16 +153,16 @@ export interface ObservationRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ObservationRun';
-  primaryKeyApiName: 'runId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ObservationRun.ObjectSet;
     props: ObservationRun.Props;
     linksType: ObservationRun.Links;
     strictProps: ObservationRun.StrictProps;
-    requiredProps: 'runId';
+    requiredProps: 'entityId';
     apiName: 'ObservationRun';
-    description: 'Deterministic Abaki observation and verification run across local Node 24, Awai VM Linux, or GitHub CI.';
+    description: 'A single execution of the market watch pipeline for a given region and industry, producing chokepoint findings and evidence receipts.';
     displayName: 'Observation Run';
     icon: {
       type: 'blueprint';
@@ -190,17 +171,18 @@ export interface ObservationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceReceipts: $ObjectMetadata.Link<EvidenceReceipt, true>;
-      marketCase: $ObjectMetadata.Link<MarketCase, false>;
+      coveringRuns: $ObjectMetadata.Link<CoverageRegion, true>;
+      gatedRun: $ObjectMetadata.Link<AbakiGatePolicy, false>;
+      producingRuns: $ObjectMetadata.Link<ChokepointFinding, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -208,25 +190,19 @@ export interface ObservationRun extends $ObjectTypeDefinition {
        *
        *   display name: 'AsOfDate'
        */
-      asOfDate: $PropertyDef<'string', 'nullable', 'single'>;
+      asOfDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseCount'
+       *   display name: 'CanonicalTargetId'
        */
-      caseCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CreatedAt'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,63 +212,51 @@ export interface ObservationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'FindingsCount'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      findingsCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingsFileSha256'
+       *   display name: 'GovernanceStatus'
        */
-      findingsFileSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HygieneClean'
+       *   display name: 'OntologyVerificationState'
        */
-      hygieneClean: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MjsFileCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      mjsFileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCount'
+       *   display name: 'RunLabel'
        */
-      regionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      runLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'StartedAt'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SdkSha256'
-       */
-      sdkSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SdkTreeSha256'
-       */
-      sdkTreeSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShellScriptCount'
-       */
-      shellScriptCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -302,19 +266,19 @@ export interface ObservationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidationDigest'
+       *   display name: 'UpdatedAt'
        */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'ValidationDigest'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ObservationRun';
     status: 'ACTIVE';
-    titleProperty: 'executionPlane';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -324,7 +288,7 @@ export const ObservationRun = {
   type: 'object',
   apiName: 'ObservationRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ObservationRun',

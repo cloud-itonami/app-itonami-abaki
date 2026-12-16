@@ -17,39 +17,38 @@ import type {
 
 export namespace RouteAroundOption {
   export type PropertyKeys =
-    | 'contractId'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
-    | 'optionId'
-    | 'optionName'
-    | 'punishmentProhibited'
-    | 'repositoryUrl'
-    | 'revisionSha'
+    | 'feasibilityScore'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'optionDescription'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'role'
-    | 'status'
-    | 'structuralRouteAroundOnly'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly chokepointFinding: $SingleLinkAccessor<ChokepointFinding>;
+    readonly mitigatingOptions: ChokepointFinding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contractId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -59,45 +58,51 @@ export namespace RouteAroundOption {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'FeasibilityScore'
      */
-    readonly findingId: $PropType['string'] | undefined;
+    readonly feasibilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OptionId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly optionId: $PropType['string'];
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OptionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly optionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PunishmentProhibited'
+     *   display name: 'OptionDescription'
      */
-    readonly punishmentProhibited: $PropType['boolean'] | undefined;
+    readonly optionDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositoryUrl'
+     *   display name: 'RegisteredAt'
      */
-    readonly repositoryUrl: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionSha'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionSha: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,27 +112,15 @@ export namespace RouteAroundOption {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StructuralRouteAroundOnly'
-     */
-    readonly structuralRouteAroundOnly: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -149,17 +142,17 @@ export interface RouteAroundOption extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RouteAroundOption';
-  primaryKeyApiName: 'optionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RouteAroundOption.ObjectSet;
     props: RouteAroundOption.Props;
     linksType: RouteAroundOption.Links;
     strictProps: RouteAroundOption.StrictProps;
-    requiredProps: 'optionId';
+    requiredProps: 'entityId';
     apiName: 'RouteAroundOption';
-    description: 'Separately gated structural route-around option derived from manifest.edn repository contracts (suki, wadachi, ameno); never punitive.';
-    displayName: 'Route-Around Option';
+    description: 'A documented alternative pathway or remedy for a chokepoint, registered by the abaki profile during analysis.';
+    displayName: 'Route Around Option';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -167,30 +160,30 @@ export interface RouteAroundOption extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chokepointFinding: $ObjectMetadata.Link<ChokepointFinding, false>;
+      mitigatingOptions: $ObjectMetadata.Link<ChokepointFinding, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'optionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContractId'
+       *   display name: 'CanonicalTargetId'
        */
-      contractId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,45 +193,51 @@ export interface RouteAroundOption extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'FeasibilityScore'
        */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
+      feasibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OptionId'
+       *   display name: 'GovernanceStatus'
        */
-      optionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OptionName'
+       *   display name: 'OntologyVerificationState'
        */
-      optionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PunishmentProhibited'
+       *   display name: 'OptionDescription'
        */
-      punishmentProhibited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      optionDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositoryUrl'
+       *   display name: 'RegisteredAt'
        */
-      repositoryUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionSha'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionSha: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,31 +247,19 @@ export interface RouteAroundOption extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StructuralRouteAroundOnly'
-       */
-      structuralRouteAroundOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.RouteAroundOption';
     status: 'ACTIVE';
-    titleProperty: 'optionName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +269,7 @@ export const RouteAroundOption = {
   type: 'object',
   apiName: 'RouteAroundOption',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'optionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RouteAroundOption',

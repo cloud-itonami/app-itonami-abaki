@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyEvidenceReceipt {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allFilesVerified: {
-      displayName: 'AllFilesVerified';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    asOfDate: {
-      displayName: 'AsOfDate';
+    contentHash: {
+      displayName: 'ContentHash';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,59 +35,65 @@ export namespace verifyEvidenceReceipt {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    receiptFileSha256: {
-      displayName: 'ReceiptFileSha256';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    receiptId: {
-      displayName: 'ReceiptId';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
-    receiptSchema: {
-      displayName: 'ReceiptSchema';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     receiptState: {
       displayName: 'ReceiptState';
       multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    retrievedAt: {
+      displayName: 'RetrievedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    sourceUrl: {
+      displayName: 'SourceUrl';
+      multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    remotePublicationVerified: {
-      displayName: 'RemotePublicationVerified';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    runId: {
-      displayName: 'RunId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    trackedFileCount: {
-      displayName: 'TrackedFileCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -95,53 +101,47 @@ export namespace verifyEvidenceReceipt {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.
+   * Marks an evidence receipt as verified after independent confirmation of the primary source document integrity.
    */
   export interface Params {
-    readonly allFilesVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly asOfDate: ActionParam.PrimitiveType<'string'>;
+    readonly contentHash: ActionParam.PrimitiveType<'string'>;
 
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiptFileSha256: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiptId: ActionParam.PrimitiveType<'string'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly receiptSchema: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly receiptState: ActionParam.PrimitiveType<'string'>;
+    readonly receiptState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly remotePublicationVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly retrievedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly trackedFileCount: ActionParam.PrimitiveType<'integer'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.
+     * Marks an evidence receipt as verified after independent confirmation of the primary source document integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyEvidenceReceipt.Params,
@@ -156,28 +156,33 @@ export namespace verifyEvidenceReceipt {
 }
 
 /**
- * Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.
- * @param {ActionParam.PrimitiveType<"boolean">} allFilesVerified
- * @param {ActionParam.PrimitiveType<"string">} asOfDate
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Marks an evidence receipt as verified after independent confirmation of the primary source document integrity.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} receiptFileSha256
- * @param {ActionParam.PrimitiveType<"string">} receiptId
- * @param {ActionParam.PrimitiveType<"string">} receiptSchema
- * @param {ActionParam.PrimitiveType<"string">} receiptState
- * @param {ActionParam.PrimitiveType<"boolean">} remotePublicationVerified
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"integer">} trackedFileCount
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [receiptState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} retrievedAt
+ * @param {ActionParam.PrimitiveType<"string">} sourceUrl
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface verifyEvidenceReceipt extends ActionDefinition<verifyEvidenceReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyEvidenceReceipt';
-    description: 'Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.';
-    displayName: 'VerifyEvidenceReceipt';
+    description: 'Marks an evidence receipt as verified after independent confirmation of the primary source document integrity.';
+    displayName: 'Verify Evidence Receipt';
     modifiedEntities: {
       EvidenceReceipt: {
         created: true;

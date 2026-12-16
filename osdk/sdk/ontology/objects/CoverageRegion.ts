@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketCase } from './MarketCase.js';
+import type { ObservationRun } from './ObservationRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +17,44 @@ import type {
 
 export namespace CoverageRegion {
   export type PropertyKeys =
-    | 'caseCount'
-    | 'catalogSchema'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'industryCount'
+    | 'governanceStatus'
+    | 'isActive'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
     | 'regionCode'
-    | 'regionName'
-    | 'regionsProvenanceSha256'
-    | 'status'
-    | 'unresearchedNeverMeansCompetitive'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly marketCases: MarketCase.ObjectSet;
+    readonly coveredRegion: $SingleLinkAccessor<ObservationRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CatalogSchema'
+     *   display name: 'CreatedAt'
      */
-    readonly catalogSchema: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'DisplayName'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,57 +64,63 @@ export namespace CoverageRegion {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndustryCount'
+     *   display name: 'GovernanceStatus'
      */
-    readonly industryCount: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastSyncedAt'
+     */
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegionCode'
      */
-    readonly regionCode: $PropType['string'];
+    readonly regionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionsProvenanceSha256'
+     *   display name: 'UpdatedAt'
      */
-    readonly regionsProvenanceSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnresearchedNeverMeansCompetitive'
-     */
-    readonly unresearchedNeverMeansCompetitive: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +142,16 @@ export interface CoverageRegion extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CoverageRegion';
-  primaryKeyApiName: 'regionCode';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CoverageRegion.ObjectSet;
     props: CoverageRegion.Props;
     linksType: CoverageRegion.Links;
     strictProps: CoverageRegion.StrictProps;
-    requiredProps: 'regionCode';
+    requiredProps: 'entityId';
     apiName: 'CoverageRegion';
-    description: 'Canonical ISO/research region scope from evidence/coverage-catalog.json (IANA tzdb iso3166.tab + UN ISIC Rev.4).';
+    description: 'A geographic or regulatory region (e.g., JP, EEA, US) for which market watch coverage is maintained.';
     displayName: 'Coverage Region';
     icon: {
       type: 'blueprint';
@@ -153,36 +160,36 @@ export interface CoverageRegion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      marketCases: $ObjectMetadata.Link<MarketCase, true>;
+      coveredRegion: $ObjectMetadata.Link<ObservationRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'regionCode';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseCount'
+       *   display name: 'CanonicalTargetId'
        */
-      caseCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CatalogSchema'
+       *   display name: 'CreatedAt'
        */
-      catalogSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'DisplayName'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,61 +199,67 @@ export interface CoverageRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndustryCount'
+       *   display name: 'GovernanceStatus'
        */
-      industryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastSyncedAt'
+       */
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegionCode'
        */
-      regionCode: $PropertyDef<'string', 'non-nullable', 'single'>;
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionsProvenanceSha256'
+       *   display name: 'UpdatedAt'
        */
-      regionsProvenanceSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnresearchedNeverMeansCompetitive'
-       */
-      unresearchedNeverMeansCompetitive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.CoverageRegion';
     status: 'ACTIVE';
-    titleProperty: 'regionName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const CoverageRegion = {
   type: 'object',
   apiName: 'CoverageRegion',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'regionCode',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CoverageRegion',

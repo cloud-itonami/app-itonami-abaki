@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservationRun } from './ObservationRun.js';
+import type { ChokepointFinding } from './ChokepointFinding.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,45 +17,45 @@ import type {
 
 export namespace EvidenceReceipt {
   export type PropertyKeys =
-    | 'allFilesVerified'
-    | 'asOfDate'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'contentHash'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'receiptFileSha256'
-    | 'receiptId'
-    | 'receiptSchema'
+    | 'governanceStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
     | 'receiptState'
-    | 'remotePublicationVerified'
-    | 'runId'
-    | 'status'
-    | 'trackedFileCount'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'repositoryAnchorId'
+    | 'retrievedAt'
+    | 'sourceUrl'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly observationRun: $SingleLinkAccessor<ObservationRun>;
+    readonly supportingReceipts: ChokepointFinding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllFilesVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allFilesVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AsOfDate'
+     *   display name: 'ContentHash'
      */
-    readonly asOfDate: $PropType['string'] | undefined;
+    readonly contentHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -65,27 +65,33 @@ export namespace EvidenceReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptFileSha256'
+     *   display name: 'GovernanceStatus'
      */
-    readonly receiptFileSha256: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'IsVerified'
      */
-    readonly receiptId: $PropType['string'];
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptSchema'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiptSchema: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,39 +101,33 @@ export namespace EvidenceReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'RemotePublicationVerified'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly remotePublicationVerified: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RetrievedAt'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly retrievedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SourceUrl'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackedFileCount'
+     *   display name: 'UpdatedAt'
      */
-    readonly trackedFileCount: $PropType['integer'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -149,16 +149,16 @@ export interface EvidenceReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EvidenceReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EvidenceReceipt.ObjectSet;
     props: EvidenceReceipt.Props;
     linksType: EvidenceReceipt.Links;
     strictProps: EvidenceReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'EvidenceReceipt';
-    description: 'SHA-256 artifact integrity receipt verified against reports/receipt.json and on-disk report artifacts.';
+    description: 'A verifiable receipt binding a primary source document to a chokepoint finding, ensuring traceability and auditability.';
     displayName: 'Evidence Receipt';
     icon: {
       type: 'blueprint';
@@ -167,36 +167,36 @@ export interface EvidenceReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observationRun: $ObjectMetadata.Link<ObservationRun, false>;
+      supportingReceipts: $ObjectMetadata.Link<ChokepointFinding, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllFilesVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      allFilesVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AsOfDate'
+       *   display name: 'ContentHash'
        */
-      asOfDate: $PropertyDef<'string', 'nullable', 'single'>;
+      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +206,33 @@ export interface EvidenceReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptFileSha256'
+       *   display name: 'GovernanceStatus'
        */
-      receiptFileSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'IsVerified'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptSchema'
+       *   display name: 'OntologyVerificationState'
        */
-      receiptSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,43 +242,37 @@ export interface EvidenceReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RemotePublicationVerified'
+       *   display name: 'RepositoryAnchorId'
        */
-      remotePublicationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RetrievedAt'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SourceUrl'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackedFileCount'
+       *   display name: 'UpdatedAt'
        */
-      trackedFileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.EvidenceReceipt';
     status: 'ACTIVE';
-    titleProperty: 'receiptState';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +282,7 @@ export const EvidenceReceipt = {
   type: 'object',
   apiName: 'EvidenceReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EvidenceReceipt',

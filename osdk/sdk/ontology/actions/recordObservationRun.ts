@@ -15,25 +15,19 @@ export namespace recordObservationRun {
       displayName: 'AsOfDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    caseCount: {
-      displayName: 'CaseCount';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    caseId: {
-      displayName: 'CaseId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,65 +35,53 @@ export namespace recordObservationRun {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
+    findingsCount: {
+      displayName: 'FindingsCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    findingsFileSha256: {
-      displayName: 'FindingsFileSha256';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    hygieneClean: {
-      displayName: 'HygieneClean';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    mjsFileCount: {
-      displayName: 'MjsFileCount';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
-    regionCount: {
-      displayName: 'RegionCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    runId: {
-      displayName: 'RunId';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sdkSha256: {
-      displayName: 'SdkSha256';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runLabel: {
+      displayName: 'RunLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sdkTreeSha256: {
-      displayName: 'SdkTreeSha256';
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shellScriptCount: {
-      displayName: 'ShellScriptCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'timestamp';
     };
     status: {
       displayName: 'Status';
@@ -107,65 +89,59 @@ export namespace recordObservationRun {
       nullable: false;
       type: 'string';
     };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Record a deterministic Abaki observation and verification run linked to a MarketCase.
+   * Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status.
    */
   export interface Params {
-    readonly asOfDate: ActionParam.PrimitiveType<'string'>;
+    readonly asOfDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly caseCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly caseId: ActionParam.PrimitiveType<'string'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
+    readonly findingsCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly findingsFileSha256: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hygieneClean: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mjsFileCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly runLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sdkSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly sdkTreeSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly shellScriptCount: ActionParam.PrimitiveType<'integer'>;
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a deterministic Abaki observation and verification run linked to a MarketCase.
+     * Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordObservationRun.Params,
@@ -180,31 +156,33 @@ export namespace recordObservationRun {
 }
 
 /**
- * Record a deterministic Abaki observation and verification run linked to a MarketCase.
- * @param {ActionParam.PrimitiveType<"string">} asOfDate
- * @param {ActionParam.PrimitiveType<"integer">} caseCount
- * @param {ActionParam.PrimitiveType<"string">} caseId
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} asOfDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} findingsFileSha256
- * @param {ActionParam.PrimitiveType<"boolean">} hygieneClean
- * @param {ActionParam.PrimitiveType<"integer">} mjsFileCount
- * @param {ActionParam.PrimitiveType<"integer">} regionCount
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"string">} sdkSha256
- * @param {ActionParam.PrimitiveType<"string">} sdkTreeSha256
- * @param {ActionParam.PrimitiveType<"integer">} shellScriptCount
+ * @param {ActionParam.PrimitiveType<"integer">} [findingsCount]
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} runLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface recordObservationRun extends ActionDefinition<recordObservationRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordObservationRun';
-    description: 'Record a deterministic Abaki observation and verification run linked to a MarketCase.';
-    displayName: 'RecordObservationRun';
+    description: 'Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status.';
+    displayName: 'Record Observation Run';
     modifiedEntities: {
       ObservationRun: {
         created: true;
