@@ -1,4 +1,5 @@
 export {
+  activateCoverageRegion,
   evaluateAbakiGate,
   recordObservationRun,
   registerRouteAroundOption,
@@ -7,14 +8,15 @@ export {
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export { AbakiGovernedArtifact } from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AbakiGatePolicy,
   ChokepointFinding,
   CoverageRegion,
   EvidenceReceipt,
-  MarketCase,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ObservationRun,
   RouteAroundOption,
 } from './ontology/objects.js';

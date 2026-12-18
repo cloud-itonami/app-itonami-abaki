@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketCase } from './MarketCase.js';
+import type { ObservationRun } from './ObservationRun.js';
+import type { EvidenceReceipt } from './EvidenceReceipt.js';
 import type { RouteAroundOption } from './RouteAroundOption.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,55 +19,53 @@ import type {
 
 export namespace ChokepointFinding {
   export type PropertyKeys =
-    | 'asOfDate'
-    | 'caseId'
-    | 'classification'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'concentrationRatio'
+    | 'createdAt'
+    | 'discoveredAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
-    | 'findingsSchema'
-    | 'freshness'
-    | 'industryCode'
-    | 'inputSha256'
-    | 'marketName'
-    | 'regionCode'
-    | 'reviewDue'
-    | 'sharesAvailable'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'findingTitle'
+    | 'governanceStatus'
+    | 'isConfirmed'
+    | 'marketDefinition'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly marketCase: $SingleLinkAccessor<MarketCase>;
-    readonly routeAroundOptions: RouteAroundOption.ObjectSet;
+    readonly mitigatedFinding: $SingleLinkAccessor<RouteAroundOption>;
+    readonly producedFindings: $SingleLinkAccessor<ObservationRun>;
+    readonly supportedFinding: $SingleLinkAccessor<EvidenceReceipt>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AsOfDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly asOfDate: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'ConcentrationRatio'
      */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly concentrationRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Classification'
+     *   display name: 'CreatedAt'
      */
-    readonly classification: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'DiscoveredAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly discoveredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,81 +75,63 @@ export namespace ChokepointFinding {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'FindingTitle'
      */
-    readonly findingId: $PropType['string'];
+    readonly findingTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingsSchema'
+     *   display name: 'GovernanceStatus'
      */
-    readonly findingsSchema: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Freshness'
+     *   display name: 'IsConfirmed'
      */
-    readonly freshness: $PropType['string'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndustryCode'
+     *   display name: 'MarketDefinition'
      */
-    readonly industryCode: $PropType['string'] | undefined;
+    readonly marketDefinition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputSha256'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inputSha256: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarketName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly marketName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'UpdatedAt'
      */
-    readonly regionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReviewDue'
-     */
-    readonly reviewDue: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SharesAvailable'
-     */
-    readonly sharesAvailable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -172,16 +153,16 @@ export interface ChokepointFinding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ChokepointFinding';
-  primaryKeyApiName: 'findingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ChokepointFinding.ObjectSet;
     props: ChokepointFinding.Props;
     linksType: ChokepointFinding.Links;
     strictProps: ChokepointFinding.StrictProps;
-    requiredProps: 'findingId';
+    requiredProps: 'entityId';
     apiName: 'ChokepointFinding';
-    description: 'Verified chokepoint finding materialized in reports/findings.json and linked to its parent MarketCase with SHA-256 input parity.';
+    description: 'A documented finding of monopoly, oligopoly or market concentration at a specific chokepoint within a relevant market.';
     displayName: 'Chokepoint Finding';
     icon: {
       type: 'blueprint';
@@ -190,43 +171,44 @@ export interface ChokepointFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      marketCase: $ObjectMetadata.Link<MarketCase, false>;
-      routeAroundOptions: $ObjectMetadata.Link<RouteAroundOption, true>;
+      mitigatedFinding: $ObjectMetadata.Link<RouteAroundOption, false>;
+      producedFindings: $ObjectMetadata.Link<ObservationRun, false>;
+      supportedFinding: $ObjectMetadata.Link<EvidenceReceipt, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'findingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AsOfDate'
+       *   display name: 'CanonicalTargetId'
        */
-      asOfDate: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'ConcentrationRatio'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      concentrationRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Classification'
+       *   display name: 'CreatedAt'
        */
-      classification: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'DiscoveredAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,85 +218,67 @@ export interface ChokepointFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'FindingTitle'
        */
-      findingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      findingTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingsSchema'
+       *   display name: 'GovernanceStatus'
        */
-      findingsSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Freshness'
+       *   display name: 'IsConfirmed'
        */
-      freshness: $PropertyDef<'string', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndustryCode'
+       *   display name: 'MarketDefinition'
        */
-      industryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      marketDefinition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputSha256'
+       *   display name: 'OntologyVerificationState'
        */
-      inputSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarketName'
+       *   display name: 'RepositoryAnchorId'
        */
-      marketName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'UpdatedAt'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReviewDue'
-       */
-      reviewDue: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SharesAvailable'
-       */
-      sharesAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ChokepointFinding';
     status: 'ACTIVE';
-    titleProperty: 'marketName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -324,7 +288,7 @@ export const ChokepointFinding = {
   type: 'object',
   apiName: 'ChokepointFinding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'findingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ChokepointFinding',

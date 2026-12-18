@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketCase } from './MarketCase.js';
+import type { ObservationRun } from './ObservationRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,67 +19,45 @@ import type {
 
 export namespace AbakiGatePolicy {
   export type PropertyKeys =
-    | 'actorGlyph'
-    | 'actorId'
-    | 'adrId'
-    | 'appIdentifier'
-    | 'credentialCardsAdr'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'domainRef'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateName'
-    | 'greenCrossAdr'
-    | 'mapNotTarget'
-    | 'memberSignedOutwardPublication'
-    | 'noServerKey'
-    | 'policyId'
-    | 'publicEvidenceOnly'
-    | 'routeAroundNotPunishment'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'policyName'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly governedMarketCases: MarketCase.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gatingPolicies: ObservationRun.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorGlyph'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorGlyph: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CreatedAt'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdrId'
+     *   display name: 'DomainRef'
      */
-    readonly adrId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AppIdentifier'
-     */
-    readonly appIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CredentialCardsAdr'
-     */
-    readonly credentialCardsAdr: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,75 +67,57 @@ export namespace AbakiGatePolicy {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateName'
+     *   display name: 'GovernanceStatus'
      */
-    readonly gateName: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GreenCrossAdr'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly greenCrossAdr: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MapNotTarget'
+     *   display name: 'PolicyName'
      */
-    readonly mapNotTarget: $PropType['boolean'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberSignedOutwardPublication'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberSignedOutwardPublication: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoServerKey'
+     *   display name: 'StatusLabel'
      */
-    readonly noServerKey: $PropType['boolean'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'UpdatedAt'
      */
-    readonly policyId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicEvidenceOnly'
-     */
-    readonly publicEvidenceOnly: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RouteAroundNotPunishment'
-     */
-    readonly routeAroundNotPunishment: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -177,16 +139,16 @@ export interface AbakiGatePolicy extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AbakiGatePolicy';
-  primaryKeyApiName: 'policyId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AbakiGatePolicy.ObjectSet;
     props: AbakiGatePolicy.Props;
     linksType: AbakiGatePolicy.Links;
     strictProps: AbakiGatePolicy.StrictProps;
-    requiredProps: 'policyId';
+    requiredProps: 'entityId';
     apiName: 'AbakiGatePolicy';
-    description: "Manifest gate policy enforcing Abaki's 5 canonical gates, Green-Cross ADR-2608130100 fail-closed egress, and Credential Cards ADR-0093 boundary.";
+    description: 'Governance gate that controls whether an observation run may proceed to execution, enforcing egress permissions and validation digest admission.';
     displayName: 'Abaki Gate Policy';
     icon: {
       type: 'blueprint';
@@ -195,54 +157,38 @@ export interface AbakiGatePolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      AbakiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedMarketCases: $ObjectMetadata.Link<MarketCase, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gatingPolicies: $ObjectMetadata.Link<ObservationRun, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorGlyph'
+       *   display name: 'CanonicalTargetId'
        */
-      actorGlyph: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CreatedAt'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdrId'
+       *   display name: 'DomainRef'
        */
-      adrId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AppIdentifier'
-       */
-      appIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CredentialCardsAdr'
-       */
-      credentialCardsAdr: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,79 +198,61 @@ export interface AbakiGatePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateName'
+       *   display name: 'GovernanceStatus'
        */
-      gateName: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GreenCrossAdr'
+       *   display name: 'OntologyVerificationState'
        */
-      greenCrossAdr: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MapNotTarget'
+       *   display name: 'PolicyName'
        */
-      mapNotTarget: $PropertyDef<'boolean', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberSignedOutwardPublication'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberSignedOutwardPublication: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoServerKey'
+       *   display name: 'StatusLabel'
        */
-      noServerKey: $PropertyDef<'boolean', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'UpdatedAt'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicEvidenceOnly'
-       */
-      publicEvidenceOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RouteAroundNotPunishment'
-       */
-      routeAroundNotPunishment: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.AbakiGatePolicy';
     status: 'ACTIVE';
-    titleProperty: 'gateName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -334,7 +262,7 @@ export const AbakiGatePolicy = {
   type: 'object',
   apiName: 'AbakiGatePolicy',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AbakiGatePolicy',

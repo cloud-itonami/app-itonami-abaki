@@ -14,7 +14,7 @@
     "osdk:generate-sdk": "node osdk/generate-sdk.mts --write && pnpm run osdk:build-sdk",
     "osdk:verify-sdk": "pnpm run osdk:build-sdk && node osdk/generate-sdk.mts --verify",
     "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
-    "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/runtime.test.mts",
+    "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/osdk.test.mts",
     "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
     "test:market-watch": "python3 -m unittest discover -s tests -v",
     "check:ci": "pnpm run hygiene && pnpm run osdk:compile && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:cli validate && pnpm run osdk:test && pnpm run test:market-watch",

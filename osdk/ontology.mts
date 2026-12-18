@@ -1,20 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  OPERATION_STATUSES,
-  RECEIPT_STATES,
-  ROUTE_AROUND_ROLES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -26,531 +23,517 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const sptStatus = defineSharedPropertyType({
-  apiName: "status",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
-});
-
-export const abakiGovernedArtifact = defineInterface({
-  apiName: "AbakiGovernedArtifact",
-  displayName: "Abaki Governed Artifact",
-  description:
-    "Common interface for network-awai/app-itonami-abaki objects governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), and Abaki's 5 manifest gates.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    status: sptStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: abakiGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "status", mapsTo: "status" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const coverageRegion = defineObject({
-  apiName: "CoverageRegion",
-  displayName: "Coverage Region",
-  pluralDisplayName: "Coverage Regions",
-  description:
-    "Canonical ISO/research region scope from evidence/coverage-catalog.json (IANA tzdb iso3166.tab + UN ISIC Rev.4).",
-  primaryKeyPropertyApiName: "regionCode",
-  titlePropertyApiName: "regionName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    regionCode: str(),
-    regionName: str(),
-    catalogSchema: str(),
-    regionsProvenanceSha256: str(),
-    industryCount: int(),
-    caseCount: int(),
-    unresearchedNeverMeansCompetitive: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const abakiGatePolicy = defineObject({
+export const objAbakiGatePolicy = defineObject({
   apiName: "AbakiGatePolicy",
   displayName: "Abaki Gate Policy",
-  pluralDisplayName: "Abaki Gate Policies",
-  description:
-    "Manifest gate policy enforcing Abaki's 5 canonical gates, Green-Cross ADR-2608130100 fail-closed egress, and Credential Cards ADR-0093 boundary.",
-  primaryKeyPropertyApiName: "policyId",
-  titlePropertyApiName: "gateName",
+  pluralDisplayName: "Abaki Gate Policys",
+  description: "Governance gate that controls whether an observation run may proceed to execution, enforcing egress permissions and validation digest admission.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    policyId: str(),
-    actorId: str(),
-    actorGlyph: str(),
-    adrId: str(),
-    gateName: str(),
-    routeAroundNotPunishment: bool(),
-    mapNotTarget: bool(),
-    publicEvidenceOnly: bool(),
-    memberSignedOutwardPublication: bool(),
-    noServerKey: bool(),
-    greenCrossAdr: str(),
-    credentialCardsAdr: str(),
-    appIdentifier: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    entityId: str(),
+    policyName: str(),
+    statusLabel: str(),
+    domainRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const marketCase = defineObject({
-  apiName: "MarketCase",
-  displayName: "Market Case",
-  pluralDisplayName: "Market Cases",
-  description:
-    "Evidence-linked monopoly or oligopoly market case from evidence/cases/*.json scoped by region, industry, and period.",
-  primaryKeyPropertyApiName: "caseId",
-  titlePropertyApiName: "marketName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    caseId: str(),
-    regionCode: str(),
-    policyId: str(),
-    industryCode: str(),
-    marketName: str(),
-    geographicScope: str(),
-    period: str(),
-    classification: str(),
-    authority: str(),
-    decisionDate: str(),
-    caseLegalId: str(),
-    finality: str(),
-    reviewedOn: str(),
-    reviewAfterDays: int(),
-    sharesComplete: bool(),
-    entityCount: int(),
-    sourceCount: int(),
-    claimCount: int(),
-    inputSha256: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const chokepointFinding = defineObject({
+export const objChokepointFinding = defineObject({
   apiName: "ChokepointFinding",
   displayName: "Chokepoint Finding",
   pluralDisplayName: "Chokepoint Findings",
-  description:
-    "Verified chokepoint finding materialized in reports/findings.json and linked to its parent MarketCase with SHA-256 input parity.",
-  primaryKeyPropertyApiName: "findingId",
-  titlePropertyApiName: "marketName",
+  description: "A documented finding of monopoly, oligopoly or market concentration at a specific chokepoint within a relevant market.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    findingId: str(),
-    caseId: str(),
+    entityId: str(),
+    findingTitle: str(),
+    concentrationRatio: dbl(),
+    marketDefinition: str(),
+    isConfirmed: bool(),
+    discoveredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCoverageRegion = defineObject({
+  apiName: "CoverageRegion",
+  displayName: "Coverage Region",
+  pluralDisplayName: "Coverage Regions",
+  description: "A geographic or regulatory region (e.g., JP, EEA, US) for which market watch coverage is maintained.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
     regionCode: str(),
-    industryCode: str(),
-    marketName: str(),
-    classification: str(),
-    freshness: str(),
-    reviewDue: str(),
-    inputSha256: str(),
-    findingsSchema: str(),
-    asOfDate: str(),
-    sharesAvailable: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    displayName: str(),
+    isActive: bool(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const routeAroundOption = defineObject({
-  apiName: "RouteAroundOption",
-  displayName: "Route-Around Option",
-  pluralDisplayName: "Route-Around Options",
-  description:
-    "Separately gated structural route-around option derived from manifest.edn repository contracts (suki, wadachi, ameno); never punitive.",
-  primaryKeyPropertyApiName: "optionId",
-  titlePropertyApiName: "optionName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    optionId: str(),
-    findingId: str(),
-    contractId: str(),
-    optionName: str(),
-    role: str(),
-    repositoryUrl: str(),
-    revisionSha: str(),
-    structuralRouteAroundOnly: bool(),
-    punishmentProhibited: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const observationRun = defineObject({
-  apiName: "ObservationRun",
-  displayName: "Observation Run",
-  pluralDisplayName: "Observation Runs",
-  description:
-    "Deterministic Abaki observation and verification run across local Node 24, Awai VM Linux, or GitHub CI.",
-  primaryKeyPropertyApiName: "runId",
-  titlePropertyApiName: "executionPlane",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    runId: str(),
-    caseId: str(),
-    executionPlane: str(),
-    asOfDate: str(),
-    sdkTreeSha256: str(),
-    sdkSha256: str(),
-    findingsFileSha256: str(),
-    caseCount: int(),
-    regionCount: int(),
-    shellScriptCount: int(),
-    mjsFileCount: int(),
-    hygieneClean: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const evidenceReceipt = defineObject({
+export const objEvidenceReceipt = defineObject({
   apiName: "EvidenceReceipt",
   displayName: "Evidence Receipt",
   pluralDisplayName: "Evidence Receipts",
-  description:
-    "SHA-256 artifact integrity receipt verified against reports/receipt.json and on-disk report artifacts.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "receiptState",
+  description: "A verifiable receipt binding a primary source document to a chokepoint finding, ensuring traceability and auditability.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    runId: str(),
-    receiptSchema: str(),
-    asOfDate: str(),
+    entityId: str(),
+    sourceUrl: str(),
+    retrievedAt: ts(),
+    contentHash: str(),
     receiptState: str(),
-    remotePublicationVerified: bool(),
-    trackedFileCount: int(),
-    receiptFileSha256: str(),
-    allFilesVerified: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objObservationRun = defineObject({
+  apiName: "ObservationRun",
+  displayName: "Observation Run",
+  pluralDisplayName: "Observation Runs",
+  description: "A single execution of the market watch pipeline for a given region and industry, producing chokepoint findings and evidence receipts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    runLabel: str(),
+    asOfDate: ts(),
     status: str(),
-    verifiedAt: ts(),
+    findingsCount: int(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const regionMarketCasesLink = defineLink({
-  apiName: "region-market-cases",
+export const objRouteAroundOption = defineObject({
+  apiName: "RouteAroundOption",
+  displayName: "Route Around Option",
+  pluralDisplayName: "Route Around Options",
+  description: "A documented alternative pathway or remedy for a chokepoint, registered by the abaki profile during analysis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    optionDescription: str(),
+    role: str(),
+    feasibilityScore: dbl(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkProducesFinding = defineLink({
+  apiName: "producesFinding",
   one: {
-    object: coverageRegion,
+    object: objObservationRun,
     metadata: {
-      apiName: "marketCases",
-      displayName: "Market Case",
-      pluralDisplayName: "Market Cases",
+      apiName: "producingRuns",
+      displayName: "producingRuns",
+      pluralDisplayName: "producingRuns",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: marketCase,
+    object: objChokepointFinding,
     metadata: {
-      apiName: "coverageRegion",
-      displayName: "Coverage Region",
-      pluralDisplayName: "Coverage Regions",
+      apiName: "producedFindings",
+      displayName: "producedFindings",
+      pluralDisplayName: "producedFindings",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "regionCode",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const caseChokepointFindingsLink = defineLink({
-  apiName: "case-chokepoint-findings",
+export const linkSupportsFinding = defineLink({
+  apiName: "supportsFinding",
   one: {
-    object: marketCase,
+    object: objEvidenceReceipt,
     metadata: {
-      apiName: "chokepointFindings",
-      displayName: "Chokepoint Finding",
-      pluralDisplayName: "Chokepoint Findings",
+      apiName: "supportingReceipts",
+      displayName: "supportingReceipts",
+      pluralDisplayName: "supportingReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: chokepointFinding,
+    object: objChokepointFinding,
     metadata: {
-      apiName: "marketCase",
-      displayName: "Market Case",
-      pluralDisplayName: "Market Cases",
+      apiName: "supportedFinding",
+      displayName: "supportedFinding",
+      pluralDisplayName: "supportedFinding",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "caseId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const findingRouteAroundOptionsLink = defineLink({
-  apiName: "finding-route-around-options",
+export const linkCoversRegion = defineLink({
+  apiName: "coversRegion",
   one: {
-    object: chokepointFinding,
+    object: objObservationRun,
     metadata: {
-      apiName: "routeAroundOptions",
-      displayName: "Route-Around Option",
-      pluralDisplayName: "Route-Around Options",
+      apiName: "coveringRuns",
+      displayName: "coveringRuns",
+      pluralDisplayName: "coveringRuns",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: routeAroundOption,
+    object: objCoverageRegion,
     metadata: {
-      apiName: "chokepointFinding",
-      displayName: "Chokepoint Finding",
-      pluralDisplayName: "Chokepoint Findings",
+      apiName: "coveredRegion",
+      displayName: "coveredRegion",
+      pluralDisplayName: "coveredRegion",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "findingId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const policyMarketCasesLink = defineLink({
-  apiName: "policy-market-cases",
+export const linkGatesExecution = defineLink({
+  apiName: "gatesExecution",
   one: {
-    object: abakiGatePolicy,
+    object: objAbakiGatePolicy,
     metadata: {
-      apiName: "governedMarketCases",
-      displayName: "Market Case",
-      pluralDisplayName: "Market Cases",
+      apiName: "gatingPolicies",
+      displayName: "gatingPolicies",
+      pluralDisplayName: "gatingPolicies",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: marketCase,
+    object: objObservationRun,
     metadata: {
-      apiName: "gatePolicy",
-      displayName: "Abaki Gate Policy",
-      pluralDisplayName: "Abaki Gate Policies",
+      apiName: "gatedRun",
+      displayName: "gatedRun",
+      pluralDisplayName: "gatedRun",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "policyId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const runEvidenceReceiptsLink = defineLink({
-  apiName: "run-evidence-receipts",
+export const linkMitigatesFinding = defineLink({
+  apiName: "mitigatesFinding",
   one: {
-    object: observationRun,
+    object: objRouteAroundOption,
     metadata: {
-      apiName: "evidenceReceipts",
-      displayName: "Evidence Receipt",
-      pluralDisplayName: "Evidence Receipts",
+      apiName: "mitigatingOptions",
+      displayName: "mitigatingOptions",
+      pluralDisplayName: "mitigatingOptions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: evidenceReceipt,
+    object: objChokepointFinding,
     metadata: {
-      apiName: "observationRun",
-      displayName: "Observation Run",
-      pluralDisplayName: "Observation Runs",
+      apiName: "mitigatedFinding",
+      displayName: "mitigatedFinding",
+      pluralDisplayName: "mitigatedFinding",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "runId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const caseObservationRunsLink = defineLink({
-  apiName: "case-observation-runs",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "abakiMarketWatchToRepositoryAnchor",
   one: {
-    object: marketCase,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "observationRuns",
-      displayName: "Observation Run",
-      pluralDisplayName: "Observation Runs",
+      apiName: "abakiMarketWatchGovernedRecords",
+      displayName: "abakiMarketWatchGovernedRecords",
+      pluralDisplayName: "abakiMarketWatchGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: observationRun,
+    object: objAbakiGatePolicy,
     metadata: {
-      apiName: "marketCase",
-      displayName: "Market Case",
-      pluralDisplayName: "Market Cases",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "caseId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const evaluateAbakiGate = defineCreateObjectAction({
-  objectType: abakiGatePolicy,
+export const linkToCanonicalParent = defineLink({
+  apiName: "abakiMarketWatchToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "abakiMarketWatchDomainItems",
+      displayName: "abakiMarketWatchDomainItems",
+      pluralDisplayName: "abakiMarketWatchDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAbakiGatePolicy,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionEvaluateAbakiGate = defineCreateObjectAction({
+  objectType: objAbakiGatePolicy,
   apiName: "evaluate-abaki-gate",
-  displayName: "EvaluateAbakiGate",
-  description:
-    "Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
-  primaryKeyOption: "userInput",
+  displayName: "Evaluate Abaki Gate",
+  description: "Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission.",
+  status: "active",
   parameterConfiguration: {
-    policyId: requiredStr(),
-    actorId: requiredStr(),
-    actorGlyph: requiredStr(),
-    adrId: requiredStr(),
-    gateName: requiredStr(),
-    routeAroundNotPunishment: requiredBool(),
-    mapNotTarget: requiredBool(),
-    publicEvidenceOnly: requiredBool(),
-    memberSignedOutwardPublication: requiredBool(),
-    noServerKey: requiredBool(),
-    greenCrossAdr: requiredStr(),
-    credentialCardsAdr: requiredStr(),
-    appIdentifier: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    policyName: reqStr(),
+    statusLabel: reqStr(),
+    domainRef: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordObservationRun = defineCreateObjectAction({
-  objectType: observationRun,
+export const actionRecordObservationRun = defineCreateObjectAction({
+  objectType: objObservationRun,
   apiName: "record-observation-run",
-  displayName: "RecordObservationRun",
-  description:
-    "Record a deterministic Abaki observation and verification run linked to a MarketCase.",
-  primaryKeyOption: "userInput",
+  displayName: "Record Observation Run",
+  description: "Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status.",
+  status: "active",
   parameterConfiguration: {
-    runId: requiredStr(),
-    caseId: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    asOfDate: requiredStr(),
-    sdkTreeSha256: requiredStr(),
-    sdkSha256: requiredStr(),
-    findingsFileSha256: requiredStr(),
-    caseCount: requiredInt(),
-    regionCount: requiredInt(),
-    shellScriptCount: requiredInt(),
-    mjsFileCount: requiredInt(),
-    hygieneClean: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    runLabel: reqStr(),
+    asOfDate: reqTs(),
+    status: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerRouteAroundOption = defineCreateObjectAction({
-  objectType: routeAroundOption,
+export const actionRegisterRouteAroundOption = defineCreateObjectAction({
+  objectType: objRouteAroundOption,
   apiName: "register-route-around-option",
-  displayName: "RegisterRouteAroundOption",
-  description:
-    "Register a structural route-around option linked to a ChokepointFinding while enforcing route-around-not-punishment.",
-  primaryKeyOption: "userInput",
+  displayName: "Register Route Around Option",
+  description: "Registers a new alternative pathway or remedy for a chokepoint finding, assigning a role and feasibility score.",
+  status: "active",
   parameterConfiguration: {
-    optionId: requiredStr(),
-    findingId: requiredStr(),
-    contractId: requiredStr(),
-    optionName: requiredStr(),
-    role: requiredChoice(ROUTE_AROUND_ROLES),
-    repositoryUrl: requiredStr(),
-    revisionSha: requiredStr(),
-    structuralRouteAroundOnly: requiredBool(),
-    punishmentProhibited: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    optionDescription: reqStr(),
+    role: reqStr(),
+    feasibilityScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const verifyEvidenceReceipt = defineCreateObjectAction({
-  objectType: evidenceReceipt,
+export const actionVerifyEvidenceReceipt = defineCreateObjectAction({
+  objectType: objEvidenceReceipt,
   apiName: "verify-evidence-receipt",
-  displayName: "VerifyEvidenceReceipt",
-  description:
-    "Verify reports/receipt.json SHA-256 integrity for all generated local report artifacts and link to an ObservationRun.",
-  primaryKeyOption: "userInput",
+  displayName: "Verify Evidence Receipt",
+  description: "Marks an evidence receipt as verified after independent confirmation of the primary source document integrity.",
+  status: "active",
   parameterConfiguration: {
-    receiptId: requiredStr(),
-    runId: requiredStr(),
-    receiptSchema: requiredStr(),
-    asOfDate: requiredStr(),
-    receiptState: requiredChoice(RECEIPT_STATES),
-    remotePublicationVerified: requiredBool(),
-    trackedFileCount: requiredInt(),
-    receiptFileSha256: requiredStr(),
-    allFilesVerified: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    sourceUrl: reqStr(),
+    retrievedAt: reqTs(),
+    contentHash: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateCoverageRegion = defineCreateObjectAction({
+  objectType: objCoverageRegion,
+  apiName: "activate-coverage-region",
+  displayName: "Activate Coverage Region",
+  description: "Activates or deactivates monitoring for a coverage region, triggering or halting market watch pipelines for that region.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    regionCode: reqStr(),
+    displayName: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

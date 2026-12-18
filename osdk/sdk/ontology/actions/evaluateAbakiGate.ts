@@ -11,41 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateAbakiGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorGlyph: {
-      displayName: 'ActorGlyph';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    domainRef: {
+      displayName: 'DomainRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    actorId: {
-      displayName: 'ActorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    adrId: {
-      displayName: 'AdrId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    appIdentifier: {
-      displayName: 'AppIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    credentialCardsAdr: {
-      displayName: 'CredentialCardsAdr';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,65 +35,53 @@ export namespace evaluateAbakiGate {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateName: {
-      displayName: 'GateName';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    greenCrossAdr: {
-      displayName: 'GreenCrossAdr';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    policyName: {
+      displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    mapNotTarget: {
-      displayName: 'MapNotTarget';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    memberSignedOutwardPublication: {
-      displayName: 'MemberSignedOutwardPublication';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    noServerKey: {
-      displayName: 'NoServerKey';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    policyId: {
-      displayName: 'PolicyId';
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publicEvidenceOnly: {
-      displayName: 'PublicEvidenceOnly';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    routeAroundNotPunishment: {
-      displayName: 'RouteAroundNotPunishment';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -119,61 +89,43 @@ export namespace evaluateAbakiGate {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+   * Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission.
    */
   export interface Params {
-    readonly actorGlyph: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly adrId: ActionParam.PrimitiveType<'string'>;
-
-    readonly appIdentifier: ActionParam.PrimitiveType<'string'>;
-
-    readonly credentialCardsAdr: ActionParam.PrimitiveType<'string'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly domainRef: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateName: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly greenCrossAdr: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mapNotTarget: ActionParam.PrimitiveType<'boolean'>;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberSignedOutwardPublication: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly noServerKey: ActionParam.PrimitiveType<'boolean'>;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly policyId: ActionParam.PrimitiveType<'string'>;
-
-    readonly publicEvidenceOnly: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly routeAroundNotPunishment: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+     * Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateAbakiGate.Params,
@@ -188,32 +140,31 @@ export namespace evaluateAbakiGate {
 }
 
 /**
- * Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
- * @param {ActionParam.PrimitiveType<"string">} actorGlyph
- * @param {ActionParam.PrimitiveType<"string">} actorId
- * @param {ActionParam.PrimitiveType<"string">} adrId
- * @param {ActionParam.PrimitiveType<"string">} appIdentifier
- * @param {ActionParam.PrimitiveType<"string">} credentialCardsAdr
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateName
- * @param {ActionParam.PrimitiveType<"string">} greenCrossAdr
- * @param {ActionParam.PrimitiveType<"boolean">} mapNotTarget
- * @param {ActionParam.PrimitiveType<"boolean">} memberSignedOutwardPublication
- * @param {ActionParam.PrimitiveType<"boolean">} noServerKey
- * @param {ActionParam.PrimitiveType<"string">} policyId
- * @param {ActionParam.PrimitiveType<"boolean">} publicEvidenceOnly
- * @param {ActionParam.PrimitiveType<"boolean">} routeAroundNotPunishment
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface evaluateAbakiGate extends ActionDefinition<evaluateAbakiGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateAbakiGate';
-    description: 'Evaluate and record an AbakiGatePolicy enforcing all 5 manifest gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.';
-    displayName: 'EvaluateAbakiGate';
+    description: 'Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission.';
+    displayName: 'Evaluate Abaki Gate';
     modifiedEntities: {
       AbakiGatePolicy: {
         created: true;

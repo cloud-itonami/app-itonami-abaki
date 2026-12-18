@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-abaki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.abakimarketwatch.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-abaki")
+  (:iri-base "https://itonami.cloud/ns/abaki-market-watch#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :abaki-market-watch/AbakiGatePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/policyName :abaki-market-watch/statusLabel :abaki-market-watch/domainRef])
+    (:invariant "An ObservationRun may only transition to RUNNING when its linked AbakiGatePolicy has executionMode equal to VALIDATE_AND_EXECUTE and egressP")
+    (:meaning "governance-guard"))
+
+  (class :abaki-market-watch/ChokepointFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/findingTitle :abaki-market-watch/concentrationRatio :abaki-market-watch/marketDefinition :abaki-market-watch/isConfirmed :abaki-market-watch/discoveredAt])
+    (:invariant "Every ChokepointFinding must have at least one linked EvidenceReceipt with receiptState equal to VERIFIED before being marked isConfirmed tr")
+    (:meaning "traceability-guard"))
+
+  (class :abaki-market-watch/CoverageRegion
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/regionCode :abaki-market-watch/displayName :abaki-market-watch/isActive :abaki-market-watch/lastSyncedAt])
+    (:invariant "An ObservationRun must be linked to exactly one active CoverageRegion; runs targeting inactive regions must be rejected at creation.")
+    (:meaning "scope-guard"))
+
+  (class :abaki-market-watch/EvidenceReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/sourceUrl :abaki-market-watch/retrievedAt :abaki-market-watch/contentHash :abaki-market-watch/receiptState :abaki-market-watch/isVerified])
+    (:invariant "The validationDigest on an AbakiGatePolicy must match the canonical SHA-256 of the observation run configuration at the time of gate evaluat")
+    (:meaning "integrity-guard"))
+
+  (class :abaki-market-watch/ObservationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/runLabel :abaki-market-watch/asOfDate :abaki-market-watch/status :abaki-market-watch/findingsCount :abaki-market-watch/startedAt])
+    (:invariant "A RouteAroundOption's role field must be one of MITIGATION, REMEDY, or WORKAROUND; any other value violates the S-form contract.")
+    (:meaning "classification-guard"))
+
+  (class :abaki-market-watch/RouteAroundOption
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :abaki-market-watch/entityId)
+    (:required [:abaki-market-watch/entityId :abaki-market-watch/optionDescription :abaki-market-watch/role :abaki-market-watch/feasibilityScore :abaki-market-watch/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A documented alternative pathway or remedy for a chokepoint, registered by the abaki profile during analysis."))
+
+  (relation :abaki-market-watch/producesFinding
+    (:from :abaki-market-watch/ObservationRun)
+    (:to :abaki-market-watch/ChokepointFinding)
+    (:foreign-key :abaki-market-watch/entityId))
+
+  (relation :abaki-market-watch/supportsFinding
+    (:from :abaki-market-watch/EvidenceReceipt)
+    (:to :abaki-market-watch/ChokepointFinding)
+    (:foreign-key :abaki-market-watch/entityId))
+
+  (relation :abaki-market-watch/coversRegion
+    (:from :abaki-market-watch/ObservationRun)
+    (:to :abaki-market-watch/CoverageRegion)
+    (:foreign-key :abaki-market-watch/entityId))
+
+  (relation :abaki-market-watch/gatesExecution
+    (:from :abaki-market-watch/AbakiGatePolicy)
+    (:to :abaki-market-watch/ObservationRun)
+    (:foreign-key :abaki-market-watch/entityId))
+
+  (relation :abaki-market-watch/mitigatesFinding
+    (:from :abaki-market-watch/RouteAroundOption)
+    (:to :abaki-market-watch/ChokepointFinding)
+    (:foreign-key :abaki-market-watch/entityId))
+
+  (cross-relation :abaki-market-watch/abakiMarketWatchToRepositoryAnchor
+    (:from :abaki-market-watch/AbakiGatePolicy)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :abaki-market-watch/repositoryAnchorId))
+
+  (cross-relation :abaki-market-watch/abakiMarketWatchToCanonicalParent
+    (:from :abaki-market-watch/AbakiGatePolicy)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :abaki-market-watch/canonicalTargetId))
+
+  (action :abaki-market-watch/evaluate-abaki-gate
+    (:target :abaki-market-watch/AbakiGatePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether an observation run satisfies the gate policy conditions including egress permissions and validation digest admission."))
+
+  (action :abaki-market-watch/record-observation-run
+    (:target :abaki-market-watch/ObservationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates an observation run record with region, industry and as-of date parameters, tracking pipeline execution status."))
+
+  (action :abaki-market-watch/register-route-around-option
+    (:target :abaki-market-watch/RouteAroundOption)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new alternative pathway or remedy for a chokepoint finding, assigning a role and feasibility score."))
+
+  (action :abaki-market-watch/verify-evidence-receipt
+    (:target :abaki-market-watch/EvidenceReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an evidence receipt as verified after independent confirmation of the primary source document integrity."))
+
+  (action :abaki-market-watch/activate-coverage-region
+    (:target :abaki-market-watch/CoverageRegion)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or deactivates monitoring for a coverage region, triggering or halting market watch pipelines for that region."))
+
+)
