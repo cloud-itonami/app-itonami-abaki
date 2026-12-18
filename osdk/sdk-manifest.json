@@ -3,12 +3,12 @@
   "ontologyApiName": "cloudItonamiAppItonamiAbaki",
   "ontologySha256": "bd4d14edfc6f1582fd1f38d2c71af77a376a5dcf65e7e032097881f2bc245867",
   "ontologyMetadataSha256": "6902cfd54c6edcf18d17349e8e715d9f96fdae5cd9898f0f04177abbf926108d",
-  "sdkTreeSha256": "7e65ff8764ecd4c9141ca5ea6a600c11afbddc50f8f5018235ced72cd7a6326a",
+  "sdkTreeSha256": "82dbae94c83435973dd692393a81b60f65b5d8bf6ebb60b57c982d05743d1713",
   "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "faa09448ca05679c94401166ea6e4da5e7885a14e6e3e84a155020bffff46189"
+      "sha256": "12a90a09d1025e2bda30cda03bb13682aa09fbb999ddf0e0e4f4b8e15727a891"
     },
     {
       "path": "sdk/index.ts",

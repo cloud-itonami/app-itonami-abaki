@@ -31,7 +31,7 @@ function mergeImportedIntoOntologyIr(raw: { ontology: OntologyIr; importedOntolo
 
 const osdkDir = import.meta.dirname;
 const writeMode = process.argv.includes("--write");
-const makerEntry = join(osdkDir, "node_modules", "@osdk", "maker", "bin", "maker.mjs");
+const makerEntry = join(osdkDir, "..", "node_modules", "@osdk", "maker", "bin", "maker.mjs");
 const nodeMajor = Number(process.versions.node.split(".")[0]);
 
 function canonicalize(value: unknown): unknown {
