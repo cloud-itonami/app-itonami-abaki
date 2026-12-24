@@ -17,23 +17,39 @@
                           (+ score (get weights trait)) score))
                       0 traits)))
 
+(defn- invalid [message] (throw (ex-info message {::kind ::invalid-policy})))
+
+(defn require-policy
+  "The policy, if it says something about at least one entity. A policy that is missing, has the
+  wrong shape or covers nobody is an error, never \"nobody is blocked\"."
+  [policy]
+  (let [{blocked "blocked_entities" safe "safe_entities"} (when (map? policy) policy)]
+    (when-not (and (vector? blocked) (vector? safe)
+                   (every? #(and (map? %) (string? (get % "id")) (seq (get % "id"))) (concat blocked safe)))
+      (invalid "routing policy is missing or malformed"))
+    (when (empty? (concat blocked safe))
+      (invalid "routing policy covers no entity"))
+    policy))
+
 (defn publish-live
+  "The Datoms to publish, or [] when the gate refuses. `verify` checks the member signature
+  (see live-gate); without it the gate always refuses."
   ([routing-policy gate] (publish-live routing-policy gate nil))
-  ([routing-policy gate env]
-   (let [refused (try (lg/require-gate gate env) nil
-                      (catch :default e
-                        (if (= (:abaki.methods.live-gate/kind (ex-data e)) lg/live-gate-refused)
-                          e (throw e))))]
-     (if refused
-       []
-       (mapv (fn [blocked]
-               {:db/id (get blocked "id")
-                :abaki/status :non-aligned
-                :abaki/ci-score (get blocked "reason_ci" 0)
-                :abaki/attested-by (:operator-did gate)})
-             (get routing-policy "blocked_entities" []))))))
+  ([routing-policy gate env] (publish-live routing-policy gate env nil))
+  ([routing-policy gate env verify]
+   (require-policy routing-policy)
+   (if (get (lg/gate-status gate env verify (lg/signing-payload routing-policy)) "admissible")
+     (mapv (fn [blocked]
+             {:db/id (get blocked "id")
+              :abaki/status :non-aligned
+              :abaki/ci-score (get blocked "reason_ci" 0)
+              :abaki/attested-by (:operator-did gate)})
+           (get routing-policy "blocked_entities"))
+     [])))
 
 (defn analyze [entities]
+  (when-not (and (sequential? entities) (seq entities))
+    (invalid "no entity to analyze: no source delivered any"))
   (let [header ["# abaki: Chokepoint & Monopoly Visualization Report\n"
                 "> **Objective**: Visualize monopolies and generate structural reactions (Route Around) to prevent dependency.\n\n"
                 "## Identified Entities & Chokepoint Index (CI)\n"
@@ -58,6 +74,22 @@
 (defn report-md [report-lines] (str/join "\n" report-lines))
 
 #?(:clj
+   (defn read-policy
+     "The routing policy that a finished run left in out-dir. Throws when either file is missing or
+     unreadable, or when the two do not belong to the same run."
+     [out-dir]
+     (let [[analysis policy]
+           (for [file-name ["analysis.edn" "routing-policy.edn"]
+                 :let [file (io/file out-dir file-name)]]
+             (if (io/exists? file)
+               (try (edn/read-string (slurp file))
+                    (catch #?(:cljs :default :clj Exception) _ (invalid (str file-name " cannot be read"))))
+               (invalid (str file-name " is missing"))))]
+       (when-not (= policy (:routing-policy analysis))
+         (invalid "analysis.edn and routing-policy.edn are not from the same run"))
+       (require-policy policy))))
+
+#?(:clj
    (defn -main [& _]
      (let [data (edn/read-string (slurp "data/seed.edn"))
            result (analyze (get data "entities"))
@@ -66,4 +98,4 @@
        (spit (io/file out-dir "analysis.edn") (str (pr-str result) "\n"))
        (spit (io/file out-dir "routing-policy.edn")
              (str (pr-str (:routing-policy result)) "\n"))
-       (publish-live (:routing-policy result) (lg/make-live-gate) {}))))
+       (publish-live (read-policy out-dir) (lg/make-live-gate) {}))))
