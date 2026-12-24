@@ -22,7 +22,7 @@ try {
   if (!suites) throw new Error("no domain tests found");
   const libraries = execFileSync("bb", ["-e", "(print (babashka.classpath/get-classpath))"], { cwd: root, encoding: "utf8" })
     .split(delimiter)
-    .filter((path) => path.includes("/.gitlibs/"));
+    .filter((path) => path.includes("gitlibs/"));
   libraries.forEach((path, index) => copyAsCljc(path, join(work, "lib", String(index))));
   writeFileSync(
     join(work, "run.clj"),
