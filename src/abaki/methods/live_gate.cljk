@@ -23,6 +23,11 @@
   `ABAKI_ALLOW_LIVE_PUBLISH=1` + an operator attestation (non-blank DID) + Council Lv6+ + a real
   member signature (NOT a server/synthetic credential) are ALL presented.
 
+  AWAI-4173: a signature is real only when the caller's `verify` function says so. `verify` gets
+  {:did :signature :payload} and must return exactly true; :payload is `signing-payload` of the
+  routing policy, so a signature opens the gate for that policy only. This repository ships no
+  verifier: without one the gate stays shut, whatever the signature text looks like.
+
   House style: ':…' strings stay strings; closed-vocab/gate → ex-info. Portable .cljc."
   (:require [kotoba.lang.text :as str]))
 
@@ -48,51 +53,68 @@
    {:operator-did operator-did :council-level council-level
     :member-signature member-signature}))
 
-;; A signer is a SERVER/synthetic (no-server-key-refused) credential if blank, "anon", or
-;; anything mentioning "server", or the prior "autonomous_system_signature" platform credential.
-;; A real member signature must be a member-signed capability, never one of these.
-(defn- server-or-blank-signer? [sig]
-  (let [s (str/trim (str sig))
-        l (str/lower s)]
-    (or (str/blank? s)
-        (= l "anon")
-        (str/includes? l "server")
-        (str/includes? l "autonomous_system_signature"))))
+;; A credential that names itself a server, an autonomous system or a test stand-in is refused
+;; before it is verified, both as the signature and as the operator DID.
+(def ^:private synthetic-marks ["server" "autonomous" "synthetic" "fixture" "mock" "dummy" "example"])
+
+(defn- synthetic? [credential]
+  (let [l (str/lower (str/trim (str credential)))]
+    (or (str/blank? l) (= l "anon") (boolean (some #(str/includes? l %) synthetic-marks)))))
+
+(defn- council-ok? [level]
+  (and (int? level) (>= level MIN-COUNCIL)))
+
+(defn signing-payload
+  "The text a member signs: the ids and scores that the publish would emit, in order."
+  [routing-policy]
+  (pr-str [:abaki/publish-v1
+           (mapv (fn [b] [(get b "id") (get b "reason_ci" 0)]) (get routing-policy "blocked_entities"))]))
+
+(defn- signature-ok? [gate verify payload]
+  (let [{:keys [operator-did member-signature]} gate]
+    (boolean (and verify (string? payload)
+                  (string? member-signature) (not (synthetic? member-signature))
+                  (true? (verify {:did operator-did :signature member-signature :payload payload}))))))
+
+(defn- operator-ok? [gate]
+  (let [did (:operator-did gate)]
+    (and (string? did) (str/starts-with? did "did:") (not (synthetic? did)))))
 
 (defn- gate-failure
   "Return the first refusal reason (string) for a gate+env, or nil if admissible.
   Order: operator process flag → operator attestation → Council level → member signature."
-  [gate env]
+  [gate env verify payload]
   (cond
     (not= "1" (get env PUBLISH-FLAG))
     (str "missing operator process flag '" PUBLISH-FLAG "'")
-    (str/blank? (str (:operator-did gate)))
-    "missing operator attestation (operator-did)"
-    (< (or (:council-level gate) 0) MIN-COUNCIL)
+    (not (operator-ok? gate))
+    "missing operator attestation (operator-did of a member; server/synthetic refused)"
+    (not (council-ok? (:council-level gate)))
     (str "insufficient Council level — requires Lv" MIN-COUNCIL)
-    (server-or-blank-signer? (:member-signature gate))
-    "missing member signature (member-signed capability required; server/synthetic refused)"
+    (not (signature-ok? gate verify payload))
+    "missing member signature (verified member-signed capability required; server/synthetic refused)"
     :else nil))
 
 (defn gate-status
   "Non-raising status. admissible=false unless the member presents the full capability."
   ([gate] (gate-status gate nil))
-  ([gate env]
+  ([gate env] (gate-status gate env nil nil))
+  ([gate env verify payload]
    (let [env (or env {})
-         fail (gate-failure gate env)]
+         fail (gate-failure gate env verify payload)]
      {"min_council" MIN-COUNCIL "env_flag" PUBLISH-FLAG
       "conditions" {"operator_flag" (= "1" (get env PUBLISH-FLAG))
-                    "operator_attestation" (not (str/blank? (str (:operator-did gate))))
-                    "council_ok" (>= (or (:council-level gate) 0) MIN-COUNCIL)
-                    "member_signature_ok" (not (server-or-blank-signer? (:member-signature gate)))}
+                    "operator_attestation" (operator-ok? gate)
+                    "council_ok" (council-ok? (:council-level gate))
+                    "member_signature_ok" (signature-ok? gate verify payload)}
       "admissible" (nil? fail)})))
 
 (defn require-gate
   "Raise LiveGateRefused (ex-info) unless the member-signed capability fully satisfies the gate.
   (Named require-gate; `require` is core.)"
   ([gate] (require-gate gate nil))
-  ([gate env]
-   (let [env (or env {})]
-     (if-let [fail (gate-failure gate env)]
-       (refuse fail gate)
-       (gate-status gate env)))))
+  ([gate env] (require-gate gate env nil nil))
+  ([gate env verify payload]
+   (if-let [fail (gate-failure gate (or env {}) verify payload)]
+     (refuse fail gate)
+     (gate-status gate env verify payload))))

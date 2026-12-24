@@ -17,8 +17,9 @@
     "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/osdk.test.mts",
     "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
     "test:market-watch": "python3 -m unittest discover -s tests -v",
+    "test:domain": "node scripts/test-domain.mts",
     "check:ci": "pnpm run hygiene && pnpm run osdk:compile && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:cli validate && pnpm run osdk:test && pnpm run test:market-watch",
-    "check": "pnpm run check:ci && pnpm --dir app run test"
+    "check": "pnpm run check:ci && pnpm run test:domain && pnpm --dir app run test"
   },
   "dependencies": {
     "@osdk/api": "2.95.0",

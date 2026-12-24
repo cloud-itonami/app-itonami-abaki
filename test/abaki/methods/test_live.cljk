@@ -9,9 +9,10 @@
   the route-around publish REFUSES by default and emits ONLY when a MEMBER presents the full
   capability (operator flag + operator attestation + Council Lv6+ + a real member signature),
   with the publish attributed to that member — never a synthetic server-held identity."
-  (:require [kotoba.lang.error :as kerror] [kotoba.test :refer [deftest is]]
+  (:require [kotoba.test :refer [deftest is]]
             [abaki.methods.live-gate :as lg]
-            [abaki.methods.analyze :as a]))
+            [abaki.methods.analyze :as a]
+            #?(:clj [kotoba.io :as io])))
 
 ;; A fully-presented member-signed capability (the autonomous loop PRESENTS this; it never holds
 ;; a key). operator flag in env + operator attestation + Council Lv6 + a real member signature.
@@ -20,12 +21,23 @@
                       :council-level 6
                       :member-signature "sig:member:abel:ed25519:deadbeef"}))
 (def allow-env {"ABAKI_ALLOW_LIVE_PUBLISH" "1"})
+;; True only for a refusal raised as data, not for an accidental error.
+(defn refused? [f]
+  (try (f) false (catch #?(:cljs :default :clj Exception) e (some? (ex-data e)))))
+;; Stands in for the member's Ed25519 check: it knows one member, one signature and one policy.
+(defn verifier-for [policy]
+  (fn [{:keys [did signature payload]}]
+    (and (= did (:operator-did member-gate))
+         (= signature (:member-signature member-gate))
+         (= payload (lg/signing-payload policy)))))
+(defn publish [policy gate env] (a/publish-live policy gate env (verifier-for policy)))
 
 ;; With the full member capability presented, the route-around publish emits one Datom per
 ;; blocked entity, attributed to the presenting member/operator DID.
 (deftest test-publish-live-emits-datoms
-  (let [routing-policy {"blocked_entities" [{"id" "entity:compute:megacorp_a" "reason_ci" 100}]}
-        datoms (a/publish-live routing-policy member-gate allow-env)]
+  (let [routing-policy {"blocked_entities" [{"id" "entity:compute:megacorp_a" "reason_ci" 100}]
+                        "safe_entities" []}
+        datoms (publish routing-policy member-gate allow-env)]
     (is (= 1 (count datoms)))
     (is (= "entity:compute:megacorp_a" (:db/id (first datoms))))
     (is (= :non-aligned (:abaki/status (first datoms))))
@@ -37,7 +49,7 @@
 (deftest test-gate-refuses-without-member-capability
   (let [bare (lg/make-live-gate)]
     (is (false? (get (lg/gate-status bare) "admissible")))
-    (is (thrown? kerror/ExceptionInfo (lg/require-gate bare)))
+    (is (refused? #(lg/require-gate bare)))
     ;; even with the operator flag, a bare gate (no attestation / council / member sig) refuses
     (is (false? (get (lg/gate-status bare allow-env) "admissible")))
     ;; a synthetic server-held signature is refused as a signer
@@ -45,25 +57,94 @@
                                         :council-level 6
                                         :member-signature "autonomous_system_signature"})]
       (is (false? (get (lg/gate-status synthetic allow-env) "admissible")))
-      (is (thrown? kerror/ExceptionInfo (lg/require-gate synthetic allow-env))))
+      (is (refused? #(lg/require-gate synthetic allow-env))))
     ;; the full member capability admits, and gate-status ≡ require-gate on success
-    (is (true? (get (lg/gate-status member-gate allow-env) "admissible")))
-    (is (= (lg/gate-status member-gate allow-env) (lg/require-gate member-gate allow-env)))))
+    (let [args [member-gate allow-env (verifier-for {}) (lg/signing-payload {})]]
+      (is (true? (get (apply lg/gate-status args) "admissible")))
+      (is (= (apply lg/gate-status args) (apply lg/require-gate args))))))
 
 ;; A bare gate refuses → publish-live emits nothing (route-around cannot proceed unsigned);
 ;; the presented member capability publishes, attributed to the MEMBER (never a synthetic DID).
 (deftest test-publish-live-refuses-bare-attests-member
   (let [routing-policy {"blocked_entities" [{"id" "x" "reason_ci" 70}
-                                            {"id" "y" "reason_ci" 80}]}]
+                                            {"id" "y" "reason_ci" 80}]
+                        "safe_entities" []}]
     ;; bare gate / no flag → refused → no Datoms
-    (is (= [] (a/publish-live routing-policy (lg/make-live-gate) {})))
+    (is (= [] (publish routing-policy (lg/make-live-gate) {})))
     ;; member capability → emits, attested by the presenting member/operator DID
-    (let [datoms (a/publish-live routing-policy member-gate allow-env)]
+    (let [datoms (publish routing-policy member-gate allow-env)]
       (is (= 2 (count datoms)))
       (is (every? #(= "did:web:itonami.cloud:operator:1" (:abaki/attested-by %)) datoms)))))
 
-;; empty / missing blocked_entities → no Datoms even with a fully-admitting gate
-;; (route-around emits nothing to route around).
+;; Everyone is safe → nothing to emit. A policy that is missing, malformed or about nobody is an
+;; error: "every source failed" must not look like "nobody is blocked".
 (deftest test-publish-live-empty
-  (is (= [] (a/publish-live {"blocked_entities" []} member-gate allow-env)))
-  (is (= [] (a/publish-live {} member-gate allow-env))))
+  (is (= [] (publish {"blocked_entities" [] "safe_entities" [{"id" "x"}]} member-gate allow-env)))
+  (doseq [policy [nil {} [] {"blocked_entities" [] "safe_entities" []} {"blocked_entities" []}
+                  {"safe_entities" [{"id" "x"}]} {"blocked_entities" nil "safe_entities" [{"id" "x"}]}
+                  {"blocked_entities" [{"reason_ci" 100}] "safe_entities" []}
+                  {"blocked_entities" [{"id" ""}] "safe_entities" []}
+                  {"blocked_entities" [{"id" ["x"]}] "safe_entities" []}]
+          gate [member-gate (lg/make-live-gate)]]
+    (is (refused? #(publish policy gate allow-env)) (pr-str policy)))
+  (doseq [entities [nil [] {} "x"]]
+    (is (refused? #(a/analyze entities)) (pr-str entities))))
+
+(def policy {"blocked_entities" [{"id" "x" "reason_ci" 70}] "safe_entities" []})
+
+;; Flag × Council × operator × signature: one combination of 1,960 opens the gate.
+(deftest test-gate-full-matrix
+  (let [did (:operator-did member-gate)
+        sig (:member-signature member-gate)
+        opened (for [flag [nil "" "0" "true" "1"]
+                     council [nil 0 5 6 "6" 6.5 -7 ##Inf]
+                     operator [did "" nil "operator" "did:web:itonami.cloud:actor:abaki:autonomous" "did:web:fixture"
+                               "did:web:itonami.cloud:operator:2"]
+                     signature [sig "" "anon" "server-key" "autonomous_system_signature" "fixture:sig" "sig:member:other"]
+                     :let [gate (lg/make-live-gate {:operator-did operator :council-level council :member-signature signature})
+                           env (when flag {"ABAKI_ALLOW_LIVE_PUBLISH" flag})]
+                     :when (seq (publish policy gate env))]
+                 [flag council operator signature])]
+    (is (= [["1" 6 did sig]] opened))))
+
+;; A synthetic credential stays refused even when a careless verifier accepts everything.
+(deftest test-synthetic-credentials-never-verify
+  (let [open? (fn [gate] (seq (a/publish-live policy (merge member-gate gate) allow-env (constantly true))))]
+    (is (open? {}))
+    (is (not (open? {:operator-did "abel"})) "not a DID")
+    (doseq [mark ["server" "SERVER" "autonomous" "synthetic" "fixture" "mock" "dummy" "example"]]
+      (is (not (open? {:member-signature (str "sig:" mark ":1")})) mark)
+      (is (not (open? {:operator-did (str "did:web:" mark)})) mark))
+    (doseq [signature ["" " " "anon" nil :sig 1 ["sig"]]]
+      (is (not (open? {:member-signature signature})) (pr-str signature)))))
+
+(deftest test-signature-is-verified-for-this-policy
+  (let [verify (verifier-for policy)
+        other (assoc-in policy ["blocked_entities" 0 "id"] "y")]
+    (is (= 1 (count (a/publish-live policy member-gate allow-env verify))))
+    (is (= [] (a/publish-live other member-gate allow-env verify)) "another entity")
+    (is (= [] (a/publish-live (assoc-in policy ["blocked_entities" 0 "reason_ci"] 71) member-gate allow-env verify)))
+    (is (= [] (a/publish-live (update policy "blocked_entities" conj {"id" "y"}) member-gate allow-env verify)))
+    (is (= [] (a/publish-live policy member-gate allow-env)) "no verifier")
+    (doseq [answer [nil false "yes" 1 :ok]]
+      (is (= [] (a/publish-live policy member-gate allow-env (constantly answer))) (pr-str answer)))))
+
+#?(:clj
+   (deftest test-read-policy-needs-both-files
+     (let [dir (io/file "out-test-read-policy")
+           files {"analysis.edn" (pr-str {:routing-policy policy}) "routing-policy.edn" (pr-str policy)}
+           read-with (fn [files]
+                       (io/mkdirs dir)
+                       (doseq [n ["analysis.edn" "routing-policy.edn"]] (io/delete-file (io/file dir n) true))
+                       (doseq [[n text] files] (spit (io/file dir n) text))
+                       (a/read-policy dir))]
+       (try
+         (is (= policy (read-with files)))
+         (doseq [bad [{} (dissoc files "analysis.edn") (dissoc files "routing-policy.edn")
+                      (assoc files "routing-policy.edn" "") (assoc files "routing-policy.edn" "{")
+                      (assoc files "routing-policy.edn" (pr-str (assoc policy "safe_entities" [{"id" "z"}])))
+                      {"analysis.edn" "{}" "routing-policy.edn" "nil"}]]
+           (is (refused? #(read-with bad)) (pr-str bad)))
+         (finally
+           (doseq [n (keys files)] (io/delete-file (io/file dir n) true))
+           (io/delete-file dir true))))))

@@ -36,7 +36,9 @@ so the report does not fabricate HHI/CR values.
 See [methodology](docs/methodology.md). The old trait-weighted analysis and
 data/seed.edn remain legacy simulation fixtures. The new reporting pipeline
 does not produce a supplier blocklist, call mesh, or bypass the existing
-member-signed outward-action gate. Repository publication happens through
+member-signed outward-action gate. That gate opens only for a signature that a
+verifier passed in by the caller confirms for exactly the policy to publish. No
+verifier ships here, so it stays shut. Repository publication happens through
 authorized commits/PRs; local artifact receipts explicitly say unpublished.
 
 For the deployed periodic research pipeline, see [live operation](docs/live-operation.md).
